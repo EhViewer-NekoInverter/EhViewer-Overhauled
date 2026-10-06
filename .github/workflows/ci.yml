@@ -24,7 +24,7 @@ jobs:
         run: rustup target add thumbv7neon-linux-androideabi
 
       - name: Rust Cache
-        uses: Swatinem/rust-cache@v2
+        uses: https://github.com/Swatinem/rust-cache@v2
         with:
           workspaces: "./app/src/main/rust"
           shared-key: ${{ runner.os }}
