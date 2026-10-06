@@ -55,7 +55,7 @@ jobs:
         run: ./gradlew spotlessCheck
 
       - name: Lint Check
-        run: ./gradlew lintMarshmallowRelease
+        run: ./gradlew lintDefaultRelease
 
   default:
     runs-on: codeberg-medium
@@ -119,7 +119,6 @@ jobs:
           path: app/build/outputs/apk/default/release/app-default-armeabi-v7a-release.apk
 
       - name: Upload mapping
-        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: default-mapping-${{ github.sha }}
