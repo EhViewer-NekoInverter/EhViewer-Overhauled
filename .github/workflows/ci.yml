@@ -21,7 +21,7 @@ jobs:
           java-version-file: .java-version
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
+        uses: https://github.com/android-actions/setup-android@v4
 
       - name: Setup Rust
         uses: https://github.com/dtolnay/rust-toolchain@stable
@@ -70,7 +70,7 @@ jobs:
           java-version-file: .java-version
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
+        uses: https://github.com/android-actions/setup-android@v4
 
       - name: Setup Rust
         uses: https://github.com/dtolnay/rust-toolchain@stable
