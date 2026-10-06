@@ -20,8 +20,11 @@ jobs:
           distribution: temurin
           java-version-file: .java-version
 
-      - name: Install Rust Toolchain
-        run: rustup target add thumbv7neon-linux-androideabi
+      - name: Setup Rust
+        uses: https://github.com/dtolnay/rust-toolchain@stable
+        with:
+          toolchain: nightly-2026-08-22
+          targets: aarch64-linux-android, thumbv7neon-linux-androideabi
 
       - name: Rust Cache
         uses: https://github.com/Swatinem/rust-cache@v2
@@ -63,8 +66,11 @@ jobs:
           distribution: temurin
           java-version-file: .java-version
 
-      - name: Install Rust Toolchain
-        run: rustup target add thumbv7neon-linux-androideabi
+      - name: Setup Rust
+        uses: https://github.com/dtolnay/rust-toolchain@stable
+        with:
+          toolchain: nightly-2026-08-22
+          targets: aarch64-linux-android, thumbv7neon-linux-androideabi
 
       - name: Rust Cache
         uses: https://github.com/Swatinem/rust-cache@v2
