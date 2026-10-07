@@ -15,15 +15,6 @@ jobs:
   baseline-profile:
     runs-on: nekomoee
     steps:
-      - name: Free disk space
-        run: rm -rf $AGENT_TOOLSDIRECTORY
-
-      - name: Enable KVM group perms
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          udevadm control --reload-rules
-          udevadm trigger --name-match=kvm
-
       - name: Checkout
         uses: actions/checkout@v6
 
