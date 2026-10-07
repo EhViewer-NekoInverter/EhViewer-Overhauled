@@ -9,7 +9,7 @@ on:
 
 jobs:
   check:
-    runs-on: codeberg-medium
+    runs-on: docker
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -58,7 +58,7 @@ jobs:
         run: ./gradlew lintDefaultRelease
 
   default:
-    runs-on: codeberg-medium
+    runs-on: docker
     steps:
       - name: Checkout
         uses: actions/checkout@v6
