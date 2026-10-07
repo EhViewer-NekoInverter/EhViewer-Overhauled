@@ -4,7 +4,7 @@ include(ExternalProject)
 include(FetchContent)
 
 if (NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
-    string(CONCAT CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O3 -ffast-math -fvisibility=hidden -fvisibility-inlines-hidden -funroll-loops "
+    string(CONCAT CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O3 -ffast-math -fvisibility=hidden -fvisibility-inlines-hidden -funroll-loops -flto "
             "-ffile-prefix-map=${ANDROID_TOOLCHAIN_ROOT}= "
             "-ffile-prefix-map=${CMAKE_SOURCE_DIR}= "
             "-ffile-prefix-map=${CMAKE_BINARY_DIR}= "
