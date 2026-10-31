@@ -11,7 +11,7 @@
     public static final ** CREATOR;
 }
 
--keepclassmembers,allowobfuscation class com.hippo.ehviewer.coil.AnimatedWebPDrawable {
+-keepclassmembers,allowobfuscation class com.hippo.ehviewer.coil.AnimatedWebPImage {
     java.nio.ByteBuffer source;
 }
 
@@ -28,5 +28,6 @@
 
 -keepattributes LineNumberTable
 
+-dontobfuscate
 -allowaccessmodification
 -repackageclasses

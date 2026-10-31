@@ -30,7 +30,7 @@ pub fn hasQrCode(mut env: JNIEnv, _class: JClass, object: jobject) -> jboolean {
     jni_throwing(&mut env, |env| Ok(use_bitmap_content(env, object, QrCode)? as jboolean))
 }
 
-#[jni_fn("com.hippo.ehviewer.coil.AnimatedWebPDrawableKt")]
+#[jni_fn("com.hippo.ehviewer.coil.AnimatedWebPImageKt")]
 pub fn nativeDecodeNextFrame(mut env: JNIEnv, _: JClass, decoder: jlong, reset: jboolean, bitmap: jobject) -> jint {
     jni_throwing(&mut env, |env| {
         let dec = decoder as *mut WebPAnimDecoder;

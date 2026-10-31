@@ -42,7 +42,7 @@ import com.ehviewer.core.files.toUri
 import com.ehviewer.core.util.isAtLeastP
 import com.ehviewer.core.util.isAtLeastU
 import com.hippo.ehviewer.Settings
-import com.hippo.ehviewer.coil.AnimatedWebPDrawable
+import com.hippo.ehviewer.coil.AnimatedWebPImage
 import com.hippo.ehviewer.coil.BitmapImageWithExtraInfo
 import com.hippo.ehviewer.coil.detectQrCode
 import com.hippo.ehviewer.coil.hardwareThreshold
@@ -82,7 +82,10 @@ class Image private constructor(image: CoilImage, private val src: ImageSource) 
     private fun recycle() {
         when (val image = innerImage!!) {
             is DrawableImage -> {
-                (image.drawable as? AnimatedWebPDrawable)?.close()
+                src.close()
+            }
+            is AnimatedWebPImage -> {
+                image.close()
                 src.close()
             }
             is BitmapImage -> image.bitmap.recycle()

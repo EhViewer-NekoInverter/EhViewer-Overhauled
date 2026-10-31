@@ -1,7 +1,6 @@
 package com.hippo.ehviewer.coil
 
 import coil3.ImageLoader
-import coil3.asImage
 import coil3.decode.ByteBufferMetadata
 import coil3.decode.ContentMetadata
 import coil3.decode.DecodeResult
@@ -17,7 +16,7 @@ import java.nio.channels.FileChannel
 import okio.FileSystem
 
 class AnimatedWebPDecoder(private val source: ByteBuffer) : Decoder {
-    override suspend fun decode() = DecodeResult(AnimatedWebPDrawable(source).asImage(), false)
+    override suspend fun decode() = DecodeResult(AnimatedWebPImage(source), false)
 
     object Factory : Decoder.Factory {
         override fun create(

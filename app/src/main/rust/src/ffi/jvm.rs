@@ -104,7 +104,7 @@ pub fn parseProfile(mut env: JNIEnv, _class: JClass, buffer: JByteBuffer, limit:
     parse_marshal_inplace(&mut env, buffer, limit, |dom, _| parse_profile(dom, dom.parser()))
 }
 
-#[jni_fn("com.hippo.ehviewer.coil.AnimatedWebPDrawableKt")]
+#[jni_fn("com.hippo.ehviewer.coil.AnimatedWebPImageKt")]
 pub fn nativeCreateDecoder(mut env: JNIEnv, _: JClass, buffer: JByteBuffer) -> jlong {
     jni_throwing(&mut env, |env| {
         let buffer = deref_mut_direct_bytebuffer(env, buffer)?;
@@ -112,7 +112,7 @@ pub fn nativeCreateDecoder(mut env: JNIEnv, _: JClass, buffer: JByteBuffer) -> j
     })
 }
 
-#[jni_fn("com.hippo.ehviewer.coil.AnimatedWebPDrawableKt")]
+#[jni_fn("com.hippo.ehviewer.coil.AnimatedWebPImageKt")]
 pub fn nativeGetImageInfo(mut env: JNIEnv, _: JClass, decoder: jlong) -> jlong {
     jni_throwing(&mut env, |_| {
         let dec = decoder as *const WebPAnimDecoder;
@@ -121,7 +121,7 @@ pub fn nativeGetImageInfo(mut env: JNIEnv, _: JClass, decoder: jlong) -> jlong {
     })
 }
 
-#[jni_fn("com.hippo.ehviewer.coil.AnimatedWebPDrawableKt")]
+#[jni_fn("com.hippo.ehviewer.coil.AnimatedWebPImageKt")]
 pub fn nativeDestroyDecoder(mut env: JNIEnv, _: JClass, decoder: jlong) {
     jni_throwing(&mut env, |_| {
         let dec = decoder as *mut WebPAnimDecoder;

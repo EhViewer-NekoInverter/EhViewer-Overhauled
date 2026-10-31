@@ -26,7 +26,7 @@ pub fn copyBitmapToAHB(mut env: JNIEnv, _: JClass, bm: jobject, ahb: jobject, x:
     })
 }
 
-#[jni_fn("com.hippo.ehviewer.coil.AnimatedWebPDrawableKt")]
+#[jni_fn("com.hippo.ehviewer.coil.AnimatedWebPImageKt")]
 pub fn nativeDecodeNextFrameZeroCopy(mut env: JNIEnv, _: JClass, decoder: jlong, reset: jboolean, ahb: jobject) -> jint {
     let ahb = unsafe { HardwareBuffer::from_jni(env.get_raw(), ahb) };
     jni_throwing(&mut env, |_env| {

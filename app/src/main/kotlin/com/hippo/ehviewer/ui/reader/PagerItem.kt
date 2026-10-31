@@ -1,6 +1,5 @@
 package com.hippo.ehviewer.ui.reader
 
-import android.graphics.drawable.Animatable
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
@@ -44,11 +43,10 @@ import coil3.DrawableImage
 import coil3.compose.AsyncImagePainter
 import coil3.compose.SubcomposeAsyncImage
 import coil3.compose.SubcomposeAsyncImageContent
+import coil3.compose.asPainter
 import com.ehviewer.core.i18n.R
-import com.ehviewer.core.ui.util.thenIf
-import com.ehviewer.core.util.unreachable
-import com.google.accompanist.drawablepainter.DrawablePainter
 import com.hippo.ehviewer.Settings
+import com.hippo.ehviewer.coil.AnimatedWebPImage
 import com.hippo.ehviewer.collectAsState
 import com.hippo.ehviewer.gallery.Page
 import com.hippo.ehviewer.gallery.PageLoader
@@ -59,6 +57,7 @@ import com.hippo.ehviewer.image.Image
 import com.hippo.ehviewer.util.AdsPlaceholderFile
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.drop
+import splitties.init.appCtx
 
 @Composable
 fun PagerItem(
@@ -123,17 +122,20 @@ fun PagerItem(
                 }
             }
             painter?.let { painter ->
-                val drawable = (painter as? DrawablePainter)?.drawable
                 val grayScale by Settings.grayScale.collectAsState()
                 val invert by Settings.invertedColors.collectAsState()
                 Image(
                     // DrawablePainter <: RememberObserver
                     painter = remember(painter) { painter },
                     contentDescription = null,
-                    modifier = Modifier.thenIf(drawable is Animatable) {
-                        onVisibilityChanged(minDurationMs = 33, minFractionVisible = 0.5f) {
-                            drawable!!.setVisible(it, false)
+                    modifier = when (val image = image.innerImage!!) {
+                        is AnimatedWebPImage -> Modifier.onVisibilityChanged(minDurationMs = 33, minFractionVisible = 0.5f) {
+                            image.visible = it
                         }
+                        is DrawableImage -> Modifier.onVisibilityChanged(minDurationMs = 33, minFractionVisible = 0.5f) {
+                            image.drawable.setVisible(it, false)
+                        }
+                        else -> Modifier
                     }.then(contentModifier).fillMaxSize(),
                     contentScale = contentScale,
                     colorFilter = when {
@@ -176,10 +178,9 @@ fun PagerItem(
     }
 }
 
-private fun Image.toPainter() = when (val image = innerImage) {
+private fun Image.toPainter() = when (val image = innerImage!!) {
     is BitmapImage -> BitmapPainter(image.bitmap, intrinsicSize.toSize())
-    is DrawableImage -> DrawablePainter(image.drawable)
-    else -> unreachable()
+    else -> image.asPainter(appCtx)
 }
 
 private const val DEFAULT_ASPECT = 1 / 1.4125f
